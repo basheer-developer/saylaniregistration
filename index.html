@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMTT - Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+       
+    </style>
+</head>
+<body>
+    <div id="login-view">
+        <div class="login-card">
+            <div class="login-logo">
+                <span>SMTT</span> Saylani Mass IT Training
+            </div>
+            
+            <div id="login-error" class="error-msg">
+                Invalid CNIC or Password. Please try again.
+            </div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="cnic">CNIC</label>
+                    <input type="text" id="cnic" placeholder="Enter CNIC (e.g. 51503...)" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter Password" required>
+                </div>
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+        </div>
+    </div>
+
+
+    <div id="main-portal">
+        
+    
+        <header>
+            <div class="logo">
+                <span>SMTT</span> Saylani Mass IT Training
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search Course">
+            </div>
+
+            <div class="nav-actions">
+                <div class="dropdown" id="enrolledDropdown">
+                    <button class="dropdown-btn" onclick="toggleDropdown()">
+                        ENROLLED ▾
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="filterCourses('all', this)">
+                            All
+                            <span class="check-icon">✓</span>
+                        </a>
+                        <a href="#" onclick="filterCourses('enrolled', this)" class="active">
+                            ENROLLED
+                            <span class="check-icon">✓</span>
+                        </a>
+                    </div>
+                </div>
+
+                <button class="btn-outline" onclick="openFeedbackModal()">Feedback</button>
+                <button class="btn-primary" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+
+        <div class="main-container">
+            
+            <div id="course-list-view">
+                <div class="course-card">
+                    <div class="course-header">
+                        <span class="course-tag">WMA</span>
+                        <span style="font-size:12px; color:#888;">Mon 09:00 AM - 12:00 PM</span>
+                    </div>
+                    <div class="course-body">
+                        <h1 class="course-title">Modern Web Application Development</h1>
+                        
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>Course Progress</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 70%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="course-info-grid">
+                            <div class="info-item">Batch: <span>20</span></div>
+                            <div class="info-item">Roll: <span>784982</span></div>
+                            <div class="info-item">Campus: <span>Malir Campus</span></div>
+                            <div class="info-item">City: <span>Karachi</span></div>
+                        </div>
+                    </div>
+                    <div class="course-footer">
+                        <a href="#" class="btn-view-details" onclick="showDashboard('dashboard-home')">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+    
+            <div id="dashboard-view">
+                
+
+                <aside class="sidebar">
+                    <a href="#" onclick="switchTab('dashboard-home', this)" class="active">
+                        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                        Dashboard
+                    </a>
+                    <a href="#" onclick="switchTab('tab-progress', this)">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        Progress
+                    </a>
+                    <a href="#" onclick="switchTab('tab-attendance', this)">
+                        <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+                        Attendance
+                    </a>
+                    <a href="#" onclick="switchTab('tab-payment', this)">
+                        <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                        Payment
+                    </a>
+                    <a href="#" onclick="switchTab('tab-assignment', this)">
+                        <svg viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                        Assignment
+                    </a>
+                    <a href="#" onclick="switchTab('tab-quiz', this)">
+                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        Quiz
+                    </a>
+                </aside>
+
+            
+                <main class="content-area">
+                    
+        
+                    <div id="dashboard-home" class="content-section active-section">
+                        <div class="breadcrumb">Home > <span>Modern Web Application Development</span></div>
+                        
+                        <div class="dashboard-grid">
+        
+                            <div class="dash-main-card">
+                                <h2>Modern Web Application Development</h2>
+                                
+                                <div class="stats-row">
+                                    <div class="stat-box">
+                                        <span class="stat-num">65/66</span>
+                                        <span class="stat-label">Attendance</span>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span class="stat-num">21/23</span>
+                                        <span class="stat-label">Assignments</span>
+                                    </div>
+                                </div>
+
+                                <div style="margin-top: 20px;">
+                                    <h4 style="margin-bottom:10px; color:#555;">Schedule</h4>
+                                    <div class="course-detail-row">
+                                        <span>Days</span>
+                                        <span>Mon - Fri</span>
+                                    </div>
+                                    <div class="course-detail-row">
+                                        <span>Time</span>
+                                        <span>09:00 AM - 12:00 PM</span>
+                                    </div>
+                                </div>
+
+                                <div style="margin-top: 20px;">
+                                    <h4 style="margin-bottom:10px; color:#555;">Course Info</h4>
+                                    <div class="course-detail-row">
+                                        <span>Batch</span>
+                                        <span>20</span>
+                                    </div>
+                                    <div class="course-detail-row">
+                                        <span>Roll No</span>
+                                        <span>784982</span>
+                                    </div>
+                                    <div class="course-detail-row">
+                                        <span>Campus</span>
+                                        <span>Malir Campus</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                
+                            <div class="dash-side-card">
+                                <h3 style="font-size:18px; margin-bottom:15px;">Fees</h3>
+                                <div style="background:#f8f9fa; padding:15px; border-radius:6px; text-align:center; border:1px solid #eee;">
+                                    <p style="color:#666; font-size:14px;">No Payment Records</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+    
+                    <div id="tab-progress" class="content-section">
+                        <div class="breadcrumb">Home > Modern Web Application Development > <span>Progress</span></div>
+                        <div class="dash-main-card">
+                            <h2>Progress</h2>
+                            
+                            <div style="background: #eef4ff; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                                <h3>Web Designing Module</h3>
+                                <div class="progress-label">
+                                    <span>13/15 Topics Completed</span>
+                                    <span>87%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 87%;"></div>
+                                </div>
+                            </div>
+
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Topic Name</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>HTML5 Introduction</td><td><span class="badge badge-success">COMPLETED</span></td></tr>
+                                    <tr><td>CSS3 Basics</td><td><span class="badge badge-success">COMPLETED</span></td></tr>
+                                    <tr><td>CSS Variables</td><td><span class="badge badge-success">COMPLETED</span></td></tr>
+                                    <tr><td>CSS Animations</td><td><span class="badge badge-success">COMPLETED</span></td></tr>
+                                    <tr><td>Flexbox Layout</td><td><span class="badge badge-success">COMPLETED</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+            
+                    <div id="tab-attendance" class="content-section">
+                        <div class="breadcrumb">Home > Modern Web Application Development > <span>Attendance</span></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                            <h2>Attendance</h2>
+                            <button class="btn-outline" onclick="openFeedbackModal()">Feedback</button>
+                        </div>
+
+                        <div class="dash-main-card">
+                            <div class="dashboard-stats-grid" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:15px; margin-bottom:20px;">
+                                <div class="stat-box" style="background:#d4edda; border:none;">
+                                    <div class="stat-num" style="color:#155724;">65</div>
+                                    <div class="stat-label">Present</div>
+                                </div>
+                                <div class="stat-box" style="background:#f8d7da; border:none;">
+                                    <div class="stat-num" style="color:#721c24;">1</div>
+                                    <div class="stat-label">Absent</div>
+                                </div>
+                                <div class="stat-box" style="background:#fff3cd; border:none;">
+                                    <div class="stat-num" style="color:#856404;">0</div>
+                                    <div class="stat-label">Leave</div>
+                                </div>
+                                <div class="stat-box" style="background:#d1ecf1; border:none;">
+                                    <div class="stat-num" style="color:#0c5460;">66</div>
+                                    <div class="stat-label">Total</div>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom:20px;">
+                                <h4>Attendance Overview</h4>
+                                <div class="progress-bar-bg" style="height:15px; margin-top:10px;">
+                                    <div class="progress-bar-fill" style="width: 98%;"></div>
+                                </div>
+                                <p style="margin-top:5px; color:#28a745; font-size:13px;">Your attendance is good. Keep it up!</p>
+                            </div>
+
+                            <h3>Attendance Details</h3>
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Class</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Class 1</td>
+                                        <td>Sat, Apr 4, 2026</td>
+                                        <td><span class="badge badge-danger">Absent</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Class 2</td>
+                                        <td>Mon, Apr 6, 2026</td>
+                                        <td><span class="badge badge-success">Present</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+        
+                    <div id="tab-payment" class="content-section">
+                        <div class="breadcrumb">Home > Modern Web Application Development > <span>Payment</span></div>
+                        <h2>Payment</h2>
+
+                        <div class="dashboard-grid">
+                            <div class="dash-main-card">
+                                <h4>How to Pay via JazzCash:</h4>
+                                <br>
+                                <ul class="step-list">
+                                    <li>Open JazzCash App</li>
+                                    <li>Select 'Education' Tab</li>
+                                    <li>Search 'Saylani'</li>
+                                    <li>Enter your Roll No: 784982</li>
+                                    <li>Enter Amount</li>
+                                    <li>Confirm Payment</li>
+                                    <li>Save Receipt</li>
+                                </ul>
+                            </div>
+                            <div class="dash-side-card" style="display:flex; flex-direction:column; align-items:center;">
+                                 <div class="payment-mockup">
+                                    <img src="https://picsum.photos/seed/jazzcash/130/220" alt="Mobile Mockup" style="border-radius:10px; width:100%; height:100%; object-fit:cover; opacity:0.8;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dash-main-card">
+                            <h3>Payment History</h3>
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Month</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="3" style="text-align:center; color:#999;">No Payment Records</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div style="margin-top:15px; text-align:right;">
+                                <button class="btn-outline">Refresh</button>
+                                <button class="btn-primary">Generate current month voucher</button>
+                            </div>
+                        </div>
+                    </div>
+
+            
+                    <div id="tab-assignment" class="content-section">
+                        <div class="breadcrumb">Home > Modern Web Application Development > <span>Assignment</span></div>
+                        <h2>Assignment</h2>
+
+                        <div class="dash-main-card">
+                            <div class="dashboard-stats-grid" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:15px; margin-bottom:20px;">
+                                <div class="stat-box">
+                                    <div class="stat-num">23</div>
+                                    <div class="stat-label">Total</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-num" style="color:#28a745;">21</div>
+                                    <div class="stat-label">Submitted</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-num">21</div>
+                                    <div class="stat-label">Approved</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-num" style="color:#dc3545;">0</div>
+                                    <div class="stat-label">Not Approved</div>
+                                </div>
+                            </div>
+
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Assignment</th>
+                                        <th>Course</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>  
+                                    <tr>
+                                        <td>Portfolio Website</td>
+                                        <td>Web App Dev</td>
+                                        <td>Apr 10, 2026</td>
+                                        <td><span class="badge badge-success">APPROVED</span></td>
+                                        <td><a href="#" style="color:#0056b3;">View</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>JS Calculator</td>
+                                        <td>Web App Dev</td>
+                                        <td>Apr 15, 2026</td>
+                                        <td><span class="badge badge-warning">NOT SUBMITTED</span></td>
+                                        <td><a href="#" style="color:#0056b3;">Submit</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+            
+                    <div id="tab-quiz" class="content-section">
+                        <div class="breadcrumb">Home > Modern Web Application Development > <span>Quiz</span></div>
+                        <h2>Quiz</h2>
+
+                        <div class="dash-main-card">
+                            <div class="quiz-info-box">
+                                <strong>Important Information:</strong>
+                                <ul>
+                                    <li>Once you start the quiz, you must complete it.</li>
+                                    <li>Switching tabs will be recorded.</li>
+                                    <li>Ensure stable internet connection.</li>
+                                    <li>Open browser in full screen.</li>
+                                </ul>
+                            </div>
+
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Module</th>
+                                        <th>Title</th>
+                                        <th>Questions</th>
+                                        <th>Attempts</th>
+                                        <th>Score</th>
+                                        <th>Percentage</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Web Designing Module</td>
+                                        <td>HTML Quiz</td>
+                                        <td>40</td>
+                                        <td>2/3</td>
+                                        <td>30</td>
+                                        <td>75%</td>
+                                        <td><span class="badge badge-success">PASSED</span></td>
+                                        <td>Completed</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </main>
+            </div>
+        </div>
+        <div class="modal-overlay" id="feedbackModal">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Share Your Feedback</h3>
+                    <button class="close-modal" onclick="closeFeedbackModal()">&times;</button>
+                </div>
+                <p style="font-size:13px; color:#666; margin-bottom:15px;">Let us know if we could do anything to improve your learning experience.</p>
+                
+                <div class="form-group-modal">
+                    <label>Select Type *</label>
+                    <div class="type-selector">
+                        <div class="type-option selected" onclick="selectType(this)">🐞 Bug</div>
+                        <div class="type-option" onclick="selectType(this)">💡 Idea</div>
+                        <div class="type-option" onclick="selectType(this)">🔧 Other</div>
+                    </div>
+                </div>
+
+                <div class="form-group-modal">
+                    <label>Your feedback</label>
+                    <textarea placeholder="Describe your issue or idea..."></textarea>
+                </div>
+
+                <div class="form-group-modal">
+                    <label>Reference Images</label>
+                    <div class="file-upload-box">
+                        No file chosen
+                        <br>
+                        <button>+ Add Image</button>
+                    </div>
+                </div>
+
+                <div style="text-align:right;">
+                    <button class="btn-primary" onclick="closeFeedbackModal()">Send feedback</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        function handleLogin(e) {
+            e.preventDefault(); 
+
+            const cnicInput = document.getElementById('cnic').value;
+            const passInput = document.getElementById('password').value;
+            const errorMsg = document.getElementById('login-error');
+
+            
+            const validCnic = "5150358236161";
+            const validPass = "bashir";
+
+            if (cnicInput === validCnic && passInput === validPass) {
+        
+                document.getElementById('login-view').style.display = 'none';
+                const portal = document.getElementById('main-portal');
+                portal.style.display = 'block'; // Show Main Portal
+                
+            
+                document.getElementById('course-list-view').style.display = 'block';
+                document.getElementById('dashboard-view').style.display = 'none';
+                // ---------------------------------------------------------
+
+                document.getElementById('cnic').value = '';
+                document.getElementById('password').value = '';
+                errorMsg.style.display = 'none';
+            } else {
+            
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        function logout() {
+            document.getElementById('main-portal').style.display = 'none';
+            document.getElementById('login-view').style.display = 'flex';
+        }
+
+        
+        function toggleDropdown() {
+            const dropdown = document.getElementById('enrolledDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.dropdown-btn') && !event.target.closest('.dropdown-btn')) {
+                const dropdowns = document.getElementsByClassName("dropdown");
+                for (let i = 0; i < dropdowns.length; i++) {
+                    const openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+
+        function filterCourses(type, element) {
+            const links = document.querySelectorAll('.dropdown-content a');
+            links.forEach(link => link.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        
+        
+        function showDashboard(defaultTab) {
+
+            document.getElementById('course-list-view').style.display = 'none';
+            
+    
+            const dashboardView = document.getElementById('dashboard-view');
+            dashboardView.classList.remove('hidden');
+            dashboardView.style.display = 'flex';
+            
+
+            const links = document.querySelectorAll('.sidebar a');
+            links.forEach(l => l.classList.remove('active'));
+            
+            if(defaultTab === 'dashboard-home') {
+                links[0].classList.add('active');
+                switchTab('dashboard-home', links[0]);
+            }
+        }
+
+        function switchTab(tabId, linkElement) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(sec => sec.classList.remove('active-section'));
+
+            document.getElementById(tabId).classList.add('active-section');
+
+            if(linkElement) {
+                const links = document.querySelectorAll('.sidebar a');
+                links.forEach(l => l.classList.remove('active'));
+                linkElement.classList.add('active');
+            }
+        }
+
+    
+        function openFeedbackModal() {
+            document.getElementById('feedbackModal').style.display = 'flex';
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedbackModal').style.display = 'none';
+        }
+
+        function selectType(element) {
+            const options = document.querySelectorAll('.type-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+   
+    </script>
+</body>
+</html>
